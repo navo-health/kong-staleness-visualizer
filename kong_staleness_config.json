@@ -1,0 +1,52 @@
+{
+  "_comment": "kong-staleness config — copy and adjust to your repo's conventions",
+
+  "service_noise_fields": [
+    "id",
+    "created_at",
+    "updated_at",
+    "tags",
+    "comment",
+    "_comment",
+    "description",
+    "ws_id",
+    "_info"
+  ],
+
+  "route_noise_fields": [
+    "id",
+    "created_at",
+    "updated_at",
+    "tags",
+    "name",
+    "service"
+  ],
+
+  "plugin_noise_fields": [
+    "id",
+    "created_at",
+    "updated_at",
+    "tags",
+    "consumer",
+    "route",
+    "service"
+  ],
+
+  "_comment_bulk": "Bulk detection: if a commit changes > threshold fraction of services AND >= min_services, it is treated as a reformat/migration and excluded from staleness.",
+  "bulk_threshold": 0.60,
+  "bulk_min_services": 5,
+  "skip_bulk_for_staleness": true,
+
+  "yaml_patterns": ["**/*.yaml", "**/*.yml"],
+
+  "exclude_paths": [".github", "node_modules", ".git", "test", "tests"],
+
+  "_comment_thresholds": "Days since last meaningful change to classify staleness.",
+  "thresholds": {
+    "fresh": 60,
+    "aging": 180,
+    "stale": 365
+  },
+
+  "on_parse_error": "warn"
+}
